@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoLift – AI Strength Training Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🏋️</span>
+        <span class="logo-text">GoLift</span>
+      </div>
+      <p class="header-tagline">AI-Powered Strength Training</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Profile Form -->
+    <section id="form-section" class="section">
+      <div class="card">
+        <h2 class="card-title">Build Your Program</h2>
+        <p class="card-subtitle">Tell us about yourself and we'll generate a personalized 4-week strength plan.</p>
+
+        <form id="profile-form" novalidate>
+
+          <!-- Age -->
+          <div class="field-group">
+            <label class="label" for="age">Age</label>
+            <input
+              class="input"
+              type="number"
+              id="age"
+              name="age"
+              placeholder="e.g. 28"
+              min="14"
+              max="100"
+              required
+            />
+          </div>
+
+          <!-- Fitness Level -->
+          <div class="field-group">
+            <label class="label">Fitness Level</label>
+            <div class="pill-group" id="fitness-level-group">
+              <button type="button" class="pill" data-value="beginner">Beginner</button>
+              <button type="button" class="pill" data-value="intermediate">Intermediate</button>
+              <button type="button" class="pill" data-value="advanced">Advanced</button>
+            </div>
+            <input type="hidden" id="fitnessLevel" name="fitnessLevel" required />
+          </div>
+
+          <!-- Primary Goal -->
+          <div class="field-group">
+            <label class="label">Primary Goal</label>
+            <div class="pill-group" id="goal-group">
+              <button type="button" class="pill" data-value="Build muscle mass">Build Muscle</button>
+              <button type="button" class="pill" data-value="Increase strength">Increase Strength</button>
+              <button type="button" class="pill" data-value="Lose fat while maintaining muscle">Fat Loss</button>
+              <button type="button" class="pill" data-value="Improve athletic performance">Athletic Performance</button>
+            </div>
+            <input type="hidden" id="primaryGoal" name="primaryGoal" required />
+          </div>
+
+          <!-- Training Frequency -->
+          <div class="field-group">
+            <label class="label">Training Days Per Week</label>
+            <div class="pill-group" id="frequency-group">
+              <button type="button" class="pill" data-value="3">3 Days</button>
+              <button type="button" class="pill" data-value="4">4 Days</button>
+              <button type="button" class="pill" data-value="5">5 Days</button>
+              <button type="button" class="pill" data-value="6">6 Days</button>
+            </div>
+            <input type="hidden" id="trainingFrequency" name="trainingFrequency" required />
+          </div>
+
+          <!-- Equipment -->
+          <div class="field-group">
+            <label class="label">Available Equipment</label>
+            <div class="pill-group" id="equipment-group">
+              <button type="button" class="pill" data-value="Full gym (barbells, dumbbells, cables, machines)">Full Gym</button>
+              <button type="button" class="pill" data-value="Dumbbells only">Dumbbells Only</button>
+              <button type="button" class="pill" data-value="Resistance bands and dumbbells">Bands + Dumbbells</button>
+              <button type="button" class="pill" data-value="Bodyweight only (no equipment)">Bodyweight</button>
+            </div>
+            <input type="hidden" id="equipment" name="equipment" required />
+          </div>
+
+          <!-- Injuries -->
+          <div class="field-group">
+            <label class="label" for="injuries">
+              Injuries or Limitations
+              <span class="label-hint">(optional)</span>
+            </label>
+            <input
+              class="input"
+              type="text"
+              id="injuries"
+              name="injuries"
+              placeholder="e.g. lower back pain, bad knees — or leave blank"
+            />
+          </div>
+
+          <div id="form-error" class="form-error hidden"></div>
+
+          <button type="submit" class="btn-primary" id="submit-btn">
+            <span id="btn-text">Generate My Program</span>
+            <span id="btn-spinner" class="spinner hidden"></span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Plan Output -->
+    <section id="plan-section" class="section hidden">
+      <div class="plan-header">
+        <button class="btn-back" id="back-btn">← New Program</button>
+        <div class="plan-title-row">
+          <h2 class="plan-title">Your 4-Week Program</h2>
+          <button class="btn-copy" id="copy-btn" title="Copy plan to clipboard">Copy</button>
+        </div>
+      </div>
+
+      <!-- Progress indicator -->
+      <div id="progress-bar-wrap" class="progress-wrap">
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <p class="progress-label" id="progress-label">Generating your personalized plan...</p>
+      </div>
+
+      <!-- Rendered plan -->
+      <div id="plan-output" class="plan-output"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>GoLift &middot; AI Strength Training &middot; Always consult a physician before starting a new exercise program.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

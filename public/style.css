@@ -1,0 +1,445 @@
+/* ─── Reset & Base ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --clr-bg:          #0f0f13;
+  --clr-surface:     #1a1a24;
+  --clr-surface2:    #22222f;
+  --clr-border:      #2e2e3e;
+  --clr-accent:      #ff5f40;
+  --clr-accent-dim:  #c73e24;
+  --clr-accent2:     #ff8c42;
+  --clr-text:        #f0f0f5;
+  --clr-text-muted:  #8888aa;
+  --clr-success:     #4ade80;
+  --clr-table-head:  #1e1e2e;
+  --radius-sm:       6px;
+  --radius-md:       12px;
+  --radius-lg:       18px;
+  --shadow:          0 4px 24px rgba(0,0,0,0.4);
+  --font-sans:       'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono:       'Cascadia Code', 'Fira Code', monospace;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Header ────────────────────────────────────────── */
+.header {
+  background: linear-gradient(135deg, #1a0a05 0%, #1a1a24 100%);
+  border-bottom: 1px solid var(--clr-border);
+  padding: 1rem 1.5rem;
+}
+
+.header-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+
+.logo-icon { font-size: 1.6rem; }
+
+.logo-text {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-tagline {
+  font-size: 0.78rem;
+  color: var(--clr-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ─── Main Layout ───────────────────────────────────── */
+.main {
+  flex: 1;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.section { width: 100%; }
+
+.hidden { display: none !important; }
+
+/* ─── Card ──────────────────────────────────────────── */
+.card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.card-subtitle {
+  color: var(--clr-text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 2rem;
+}
+
+/* ─── Form Fields ───────────────────────────────────── */
+.field-group {
+  margin-bottom: 1.6rem;
+}
+
+.label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--clr-text-muted);
+  margin-bottom: 0.6rem;
+}
+
+.label-hint {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.input {
+  width: 100%;
+  background: var(--clr-surface2);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  color: var(--clr-text);
+  font-size: 0.97rem;
+  padding: 0.7rem 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px rgba(255,95,64,0.15);
+}
+
+.input::placeholder { color: var(--clr-text-muted); }
+
+/* ─── Pill Selectors ────────────────────────────────── */
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill {
+  background: var(--clr-surface2);
+  border: 1.5px solid var(--clr-border);
+  border-radius: 100px;
+  color: var(--clr-text-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.4rem 1rem;
+  transition: all 0.18s;
+}
+
+.pill:hover {
+  border-color: var(--clr-accent);
+  color: var(--clr-text);
+}
+
+.pill.selected {
+  background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent2));
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ─── Buttons ───────────────────────────────────────── */
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent2));
+  border: none;
+  border-radius: var(--radius-md);
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 0.9rem;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover:not(:disabled) { opacity: 0.92; transform: translateY(-1px); }
+.btn-primary:active:not(:disabled) { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn-back {
+  background: none;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  color: var(--clr-text-muted);
+  cursor: pointer;
+  font-size: 0.88rem;
+  padding: 0.4rem 0.9rem;
+  margin-bottom: 1rem;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.btn-back:hover { color: var(--clr-text); border-color: var(--clr-accent); }
+
+.btn-copy {
+  background: var(--clr-surface2);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  color: var(--clr-text-muted);
+  cursor: pointer;
+  font-size: 0.82rem;
+  padding: 0.3rem 0.8rem;
+  transition: all 0.2s;
+}
+
+.btn-copy:hover { border-color: var(--clr-accent); color: var(--clr-accent); }
+.btn-copy.copied { border-color: var(--clr-success); color: var(--clr-success); }
+
+/* ─── Spinner ───────────────────────────────────────── */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── Form Error ────────────────────────────────────── */
+.form-error {
+  background: rgba(255,60,60,0.12);
+  border: 1px solid rgba(255,60,60,0.3);
+  border-radius: var(--radius-sm);
+  color: #ff6b6b;
+  font-size: 0.88rem;
+  padding: 0.6rem 1rem;
+  margin-bottom: 0.8rem;
+}
+
+/* ─── Plan Section ──────────────────────────────────── */
+.plan-header { margin-bottom: 1rem; }
+
+.plan-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.plan-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+/* ─── Progress Bar ──────────────────────────────────── */
+.progress-wrap {
+  margin-bottom: 1.5rem;
+}
+
+.progress-track {
+  background: var(--clr-surface2);
+  border-radius: 100px;
+  height: 6px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent2));
+  height: 100%;
+  width: 0%;
+  transition: width 0.4s ease;
+  border-radius: 100px;
+}
+
+.progress-label {
+  color: var(--clr-text-muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/* ─── Plan Output (Markdown) ────────────────────────── */
+.plan-output {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.plan-output h1,
+.plan-output h2 {
+  color: var(--clr-accent);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.plan-output h1:first-child,
+.plan-output h2:first-child { margin-top: 0; }
+
+.plan-output h3 {
+  color: var(--clr-accent2);
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.plan-output h4 {
+  color: var(--clr-text);
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.plan-output p {
+  margin-bottom: 0.75rem;
+  color: var(--clr-text);
+}
+
+.plan-output ul,
+.plan-output ol {
+  padding-left: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.plan-output li { margin-bottom: 0.3rem; }
+
+.plan-output strong { color: var(--clr-accent2); }
+
+.plan-output em { color: var(--clr-text-muted); }
+
+/* Tables */
+.plan-output table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  margin: 0.75rem 0 1.25rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.plan-output thead tr {
+  background: var(--clr-table-head);
+}
+
+.plan-output th {
+  color: var(--clr-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--clr-accent);
+}
+
+.plan-output td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--clr-border);
+  vertical-align: top;
+}
+
+.plan-output tr:last-child td { border-bottom: none; }
+
+.plan-output tbody tr:nth-child(even) {
+  background: rgba(255,255,255,0.02);
+}
+
+.plan-output tbody tr:hover {
+  background: rgba(255,95,64,0.04);
+}
+
+/* Blockquote / coaching notes */
+.plan-output blockquote {
+  border-left: 3px solid var(--clr-accent);
+  background: rgba(255,95,64,0.06);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  color: var(--clr-text-muted);
+  font-style: normal;
+}
+
+/* Code / inline */
+.plan-output code {
+  background: var(--clr-surface2);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.15em 0.4em;
+}
+
+/* Horizontal rule */
+.plan-output hr {
+  border: none;
+  border-top: 1px solid var(--clr-border);
+  margin: 1.5rem 0;
+}
+
+/* Cursor blink while streaming */
+.plan-output .cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--clr-accent);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ─── Footer ────────────────────────────────────────── */
+.footer {
+  text-align: center;
+  padding: 1.2rem 1rem;
+  font-size: 0.75rem;
+  color: var(--clr-text-muted);
+  border-top: 1px solid var(--clr-border);
+}
+
+/* ─── Responsive ────────────────────────────────────── */
+@media (max-width: 520px) {
+  .card,
+  .plan-output { padding: 1.25rem 1rem; }
+
+  .plan-output table { font-size: 0.78rem; }
+  .plan-output th, .plan-output td { padding: 0.45rem 0.5rem; }
+
+  .pill { font-size: 0.8rem; padding: 0.35rem 0.8rem; }
+}
